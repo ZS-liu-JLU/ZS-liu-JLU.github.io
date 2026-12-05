@@ -435,9 +435,10 @@
     "lon": -58.942643
   },
   "HK": {
-    "name": "Hong Kong",
+    "name": "Hong Kong, China",
     "lat": 22.448829,
-    "lon": 114.097769
+    "lon": 114.097769,
+    "mapCode": "CN"
   },
   "HM": {
     "name": "Heard Island and McDonald Islands",
@@ -700,9 +701,10 @@
     "lon": 104.150405
   },
   "MO": {
-    "name": "Macau",
+    "name": "Macao, China",
     "lat": 22.129735,
-    "lon": 113.556038
+    "lon": 113.556038,
+    "mapCode": "CN"
   },
   "MP": {
     "name": "Northern Mariana Islands",
@@ -1080,9 +1082,10 @@
     "lon": 179.209587
   },
   "TW": {
-    "name": "Taiwan",
+    "name": "Taiwan, China",
     "lat": 23.652408,
-    "lon": 120.868204
+    "lon": 120.868204,
+    "mapCode": "CN"
   },
   "TZ": {
     "name": "Tanzania",

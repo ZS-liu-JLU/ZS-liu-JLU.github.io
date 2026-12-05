@@ -4,6 +4,8 @@
   var card = document.querySelector("[data-visitor-map]");
   if (!card) return;
   var canvas = card.querySelector("[data-map-canvas]");
+  var worldMap = canvas.querySelector(".visitor-world");
+  var centralMeridian = Number(worldMap && worldMap.dataset.centralMeridian) || 0;
   var markers = card.querySelector("[data-visitor-markers]");
   var tosses = card.querySelector("[data-visitor-tosses]");
   var details = card.querySelector("[data-map-detail]");
@@ -36,7 +38,8 @@
   }
 
   function position(button, longitude, latitude) {
-    button.style.left = ((longitude + 180) / 360 * 100) + "%";
+    var wrappedLongitude = ((longitude - centralMeridian + 180) % 360 + 360) % 360;
+    button.style.left = (wrappedLongitude / 360 * 100) + "%";
     button.style.top = ((90 - latitude) / 180 * 100) + "%";
   }
 
@@ -110,7 +113,8 @@
       button.appendChild(pokeball());
       button.addEventListener("click", function () { showRegion(country.code, false); });
       markers.appendChild(button);
-      card.querySelectorAll('.visitor-country[data-code="' + country.code + '"]').forEach(function (shape) { shape.classList.add("has-visitors"); });
+      var mapCode = location.mapCode || country.code;
+      card.querySelectorAll('.visitor-country[data-code="' + mapCode + '"]').forEach(function (shape) { shape.classList.add("has-visitors"); });
     });
     if (selectedCode && counts.some(function (entry) { return entry.code === selectedCode; })) showRegion(selectedCode, false);
     else {
